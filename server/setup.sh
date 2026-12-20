@@ -46,6 +46,10 @@ echo "== 4/5 Kubernetes cluster"
 sg docker -c "minikube start --driver=docker --container-runtime=containerd --cpus=${CPUS:-3} --memory=${MEMORY:-5g} \
   --ports=30080:30080,30090:30090,30300:30300 --addons=metrics-server"
 
+# Minikube measures CPU once a minute; every 15 seconds lets the autoscaler react sooner.
+kubectl -n kube-system get deployment metrics-server -o yaml |
+  sed 's/--metric-resolution=60s/--metric-resolution=15s/' | kubectl apply -f -
+
 echo "== 5/5 Let Jenkins use the cluster"
 kubectl config view --flatten --minify | sudo install -D -o jenkins -g jenkins -m 600 /dev/stdin /var/lib/jenkins/.kube/config
 sudo -u jenkins -H kubectl get nodes
