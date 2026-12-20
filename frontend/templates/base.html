@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Desk Shop{% endblock %}</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f5; color: #17211d; }
+  header { background: #124e3d; padding: 1rem; }
+  header a { color: #fff; margin-right: 1.5rem; }
+  header a.brand { font-weight: 700; text-decoration: none; }
+  main { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { text-align: left; padding: .75rem; border-bottom: 1px solid #d9e0dd; }
+  input { width: 4.5rem; padding: .4rem; font: inherit; }
+  button { padding: .45rem 1rem; font: inherit; border: 0; border-radius: 4px; background: #124e3d; color: #fff; cursor: pointer; }
+  .notice { padding: .75rem 1rem; background: #dff3e8; border-left: 4px solid #1b7f5c; }
+  .error { background: #fbe4e1; border-color: #b3372a; }
+  footer { text-align: center; color: #52605a; padding: 1rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Desk Shop</a><a href="/">Products</a><a href="/orders">Orders</a></header>
+<main>{% block body %}{% endblock %}</main>
+<footer>Version <span id="version">{{ version }}</span> &middot; served by <span id="pod">{{ pod }}</span></footer>
+</body>
+</html>

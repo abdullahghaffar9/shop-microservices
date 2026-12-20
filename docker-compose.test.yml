@@ -1,0 +1,39 @@
+# Temporary copy of the whole application, used only by the functional tests.
+x-service: &service
+  depends_on:
+    db: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/healthz')"]
+    interval: 3s
+    timeout: 3s
+    retries: 30
+
+x-db-env: &db-env
+  DATABASE_URL: postgresql://shop:functional-test-only@db:5432/shop
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: shop, POSTGRES_DB: shop, POSTGRES_PASSWORD: functional-test-only}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "shop"]
+      interval: 2s
+      retries: 30
+  product-service:
+    <<: *service
+    image: ${DOCKERHUB_USER:-local}/shop-product-service:${IMAGE_TAG:-dev}
+    environment: *db-env
+  order-service:
+    <<: *service
+    image: ${DOCKERHUB_USER:-local}/shop-order-service:${IMAGE_TAG:-dev}
+    environment: *db-env
+  frontend:
+    <<: *service
+    image: ${DOCKERHUB_USER:-local}/shop-frontend:${IMAGE_TAG:-dev}
+  chrome:
+    image: selenium/standalone-chrome:latest
+    shm_size: 1gb
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 3s
+      retries: 30

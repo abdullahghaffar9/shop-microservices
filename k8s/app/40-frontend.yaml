@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: shop
+spec:
+  # No replicas here: the HorizontalPodAutoscaler owns the number.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app: frontend}
+  template:
+    metadata:
+      labels: {app: frontend}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5000"
+    spec:
+      containers:
+        - name: frontend
+          image: DOCKERHUB_USER/shop-frontend:IMAGE_TAG   # filled in by scripts/deploy.sh
+          ports: [{containerPort: 5000}]
+          startupProbe:
+            httpGet: {path: /healthz, port: 5000}
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /healthz, port: 5000}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: 5000}
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          lifecycle:
+            preStop:   # let the Service stop sending traffic before the pod exits
+              exec: {command: [sleep, "5"]}
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: 250m, memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: shop
+spec:
+  selector: {app: frontend}
+  type: NodePort
+  ports: [{port: 5000, nodePort: 30080}]

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Orders - Desk Shop{% endblock %}
+{% block body %}
+<h1>Recent orders</h1>
+{% if placed %}<p class="notice" id="notice" role="status">Order #{{ placed }} placed.</p>{% endif %}
+<table id="orders">
+<thead><tr><th>Order</th><th>Product</th><th>Quantity</th><th>Total</th></tr></thead>
+<tbody>
+{% for o in orders %}
+<tr data-order="{{ o.id }}"><td>#{{ o.id }}</td><td>{{ o.product_name }}</td><td>{{ o.quantity }}</td><td>Rs {{ "{:,}".format(o.total) }}</td></tr>
+{% else %}<tr><td colspan="4">No orders yet.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

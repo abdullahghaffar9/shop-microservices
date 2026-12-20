@@ -1,0 +1,12 @@
+# kubectl apply -k k8s/monitoring
+resources: [prometheus.yaml, kube-state-metrics.yaml, grafana.yaml]
+namespace: monitoring
+configMapGenerator:
+  - name: prometheus-config
+    files: [prometheus.yml]
+  - name: grafana-datasource
+    files: [datasource.yml]
+  - name: grafana-dashboard-provider
+    files: [dashboard-provider.yml]
+  - name: grafana-dashboard
+    files: [shop-dashboard.json]
