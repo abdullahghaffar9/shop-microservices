@@ -16,7 +16,7 @@ browser -> frontend -> product-service -> PostgreSQL (PersistentVolume)
 | `k8s/app` | Deployments, Services, PV, PVC, autoscalers |
 | `k8s/monitoring` | Prometheus, kube-state-metrics, Grafana and its dashboard |
 | `loadtest`, `scripts` | Locust workload and the demo scripts |
-| `server/setup.sh` | Prepares the Ubuntu EC2 server |
+| `server/setup.sh` | Prepares the Ubuntu cloud server |
 
 ## Demos (on the server, while the application is deployed)
 

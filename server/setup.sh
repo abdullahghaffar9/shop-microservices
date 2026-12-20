@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Prepare a fresh Ubuntu EC2 server: Docker, Jenkins, kubectl and a Minikube cluster.
-# Run once as the "ubuntu" user:  bash server/setup.sh
+# Prepare a fresh Ubuntu cloud server: Docker, Jenkins, kubectl and a Minikube cluster.
+# Run once as the normal login user:  bash server/setup.sh
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
